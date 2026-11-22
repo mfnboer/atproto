@@ -201,6 +201,26 @@ struct ProfileAssociatedActivitySubscription
     static SharedPtr fromJson(const QJsonObject& json);
 };
 
+enum class ShowButtonToEnum
+{
+    USERS_I_FOLLOW,
+    EVERYONE,
+    UNKNOWN
+};
+using ShowButtonTo = StringEnum<ShowButtonToEnum, ShowButtonToEnum::UNKNOWN>;
+
+// app.bsky.actor.defs#profileAssociatedGerm
+struct ProfileAssociatedGerm
+{
+    QString mMessageMeUrl;
+    ShowButtonTo mShowButtonTo;
+
+    QJsonObject toJson() const;
+
+    using SharedPtr = std::shared_ptr<ProfileAssociatedGerm>;
+    static SharedPtr fromJson(const QJsonObject& json);
+};
+
 // app.bsky.actor.defs#profileAssociated
 struct ProfileAssociated
 {
@@ -210,6 +230,7 @@ struct ProfileAssociated
     bool mLabeler = false;
     ProfileAssociatedChat::SharedPtr mChat; // optional
     ProfileAssociatedActivitySubscription::SharedPtr mActivitySubscription; // optional
+    ProfileAssociatedGerm::SharedPtr mGerm; // optional
 
     QJsonObject toJson() const;
 
@@ -704,4 +725,12 @@ struct GetSuggestedFollowsByActor
     static SharedPtr fromJson(const QJsonObject& json);
 };
 
-}}
+}
+
+template<>
+std::unordered_map<QString, AppBskyActor::VerifiedStatusEnum> AppBskyActor::VerifiedStatus::sStringToEnumMap;
+
+template<>
+std::unordered_map<QString, AppBskyActor::ShowButtonToEnum> AppBskyActor::ShowButtonTo::sStringToEnumMap;
+
+}

@@ -71,6 +71,7 @@ public:
     const QJsonObject& getObject() const { return mObject; }
 
     QString getRequiredString(const QString& key) const;
+    QByteArray getRequiredBytes(const QString& key) const;
     int getRequiredInt(const QString& key) const;
     int getRequiredDouble(const QString& key) const;
     bool getRequiredBool(const QString& key) const;
@@ -80,6 +81,7 @@ public:
     QJsonArray getRequiredArray(const QString& key) const;
     std::optional<QString> getOptionalString(const QString& key) const;
     QString getOptionalString(const QString& key, const QString& dflt) const;
+    std::optional<QByteArray> getOptionalBytes(const QString& key) const;
     std::optional<int> getOptionalInt(const QString& key) const;
     int getOptionalInt(const QString& key, int dflt) const;
     std::optional<qint64> getOptionalInt64(const QString& key) const;

@@ -18,7 +18,7 @@ ChatMaster::ChatMaster(Client& client) :
 
 void ChatMaster::getDeclaration(const QString& did, const DeclarationCb& successCb, const ErrorCb& errorCb)
 {
-    qDebug() << "Get declatration" << did;
+    qDebug() << "Get declaration" << did;
     mRepoMaster.getRecord<ChatBskyActor::Declaration>(did, DECLARATION_KEY, {},
         [successCb](auto record){
             if (successCb)

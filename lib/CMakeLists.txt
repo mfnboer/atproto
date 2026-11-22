@@ -137,6 +137,8 @@ qt_add_qml_module(libatproto
         SOURCES lexicon/com_atproto_admin.cpp
         SOURCES lexicon/tools_ozone_inbox.h
         SOURCES lexicon/tools_ozone_inbox.cpp
+        SOURCES
+        SOURCES
 )
 
 if (ANDROID)

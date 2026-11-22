@@ -76,6 +76,14 @@ QString XJsonObject::getRequiredString(const QString& key) const
     return removeBidiControlChars(s);
 }
 
+QByteArray XJsonObject::getRequiredBytes(const QString& key) const
+{
+    const auto bytesJson = getRequiredJsonObject(key);
+    XJsonObject xjson(bytesJson);
+    const QString base64 = xjson.getRequiredString("$bytes");
+    return QByteArray::fromBase64(base64.toLatin1(), QByteArray::Base64Encoding | QByteArray::OmitTrailingEquals);
+}
+
 int XJsonObject::getRequiredInt(const QString& key) const
 {
     checkField(key, QJsonValue::Double);
@@ -203,6 +211,14 @@ QString XJsonObject::getOptionalString(const QString& key, const QString& dflt) 
         return mObject[key].toString(dflt);
 
     return dflt;
+}
+
+std::optional<QByteArray> XJsonObject::getOptionalBytes(const QString& key) const
+{
+    if (mObject.contains(key))
+        return getRequiredBytes(key);
+
+    return {};
 }
 
 std::optional<int> XJsonObject::getOptionalInt(const QString& key) const

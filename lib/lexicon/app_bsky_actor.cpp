@@ -14,6 +14,12 @@ std::unordered_map<QString, AppBskyActor::VerifiedStatusEnum> AppBskyActor::Veri
     { "none", AppBskyActor::VerifiedStatusEnum::NONE }
 };
 
+template<>
+std::unordered_map<QString, AppBskyActor::ShowButtonToEnum> AppBskyActor::ShowButtonTo::sStringToEnumMap {
+    { "usersIFollow", AppBskyActor::ShowButtonToEnum::USERS_I_FOLLOW },
+    { "everyone", AppBskyActor::ShowButtonToEnum::EVERYONE }
+};
+
 }
 
 namespace ATProto::AppBskyActor {
@@ -305,6 +311,23 @@ ProfileAssociatedActivitySubscription::SharedPtr ProfileAssociatedActivitySubscr
     return associated;
 }
 
+QJsonObject ProfileAssociatedGerm::toJson() const
+{
+    QJsonObject json;
+    json.insert("messageMeUrl", mMessageMeUrl);
+    json.insert("showButtonTo", mShowButtonTo.toString());
+    return json;
+}
+
+ProfileAssociatedGerm::SharedPtr ProfileAssociatedGerm::fromJson(const QJsonObject& json)
+{
+    auto germ = std::make_shared<ProfileAssociatedGerm>();
+    XJsonObject xjson(json);
+    germ->mMessageMeUrl = xjson.getRequiredString("messageMeUrl");
+    germ->mShowButtonTo = xjson.getRequiredEnum<ShowButtonTo>("showButtonTo");
+    return germ;
+}
+
 QJsonObject ProfileAssociated::toJson() const
 {
     QJsonObject json;
@@ -314,6 +337,7 @@ QJsonObject ProfileAssociated::toJson() const
     XJsonObject::insertOptionalJsonValue<bool>(json, "labeler", mLabeler, false);
     XJsonObject::insertOptionalJsonObject<ProfileAssociatedChat>(json, "chat", mChat);
     XJsonObject::insertOptionalJsonObject<ProfileAssociatedActivitySubscription>(json, "activitySubscription", mActivitySubscription);
+    XJsonObject::insertOptionalJsonObject<ProfileAssociatedGerm>(json, "germ", mGerm);
 
     return json;
 }
@@ -328,6 +352,7 @@ ProfileAssociated::SharedPtr ProfileAssociated::fromJson(const QJsonObject& json
     associated->mLabeler = xjson.getOptionalBool("labeler", false);
     associated->mChat = xjson.getOptionalObject<ProfileAssociatedChat>("chat");
     associated->mActivitySubscription = xjson.getOptionalObject<ProfileAssociatedActivitySubscription>("activitySubscription");
+    associated->mGerm = xjson.getOptionalObject<ProfileAssociatedGerm>("germ");
 
     return associated;
 }
