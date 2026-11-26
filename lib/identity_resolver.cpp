@@ -348,11 +348,11 @@ void IdentityResolver::resolveHandleBskyPublicApi(const QString& handle, const S
     Client::SharedPtr bsky = Client::createPublicApiClient(this);
 
     bsky->resolveHandle(handle,
-        [handle, bsky, successCb](const QString& did){
-            qDebug() << "Resolved handle:" << handle << "did:" << did;
+        [handle, bsky, successCb](auto output){
+            qDebug() << "Resolved handle:" << handle << "did:" << output->mDid;
 
             if (successCb)
-                successCb(did);
+                successCb(output->mDid);
         },
         [handle, bsky, errorCb](const QString& error, const QString& message){
             qWarning() << "Resolve handle:" << handle << "failed:" << error << "-" << message;

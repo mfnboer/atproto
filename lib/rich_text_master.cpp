@@ -349,12 +349,12 @@ void RichTextMaster::resolveFacets(const QString& text, std::vector<ParsedMatch>
             const QString handle = facet.mRef.startsWith('@') ? facet.mRef.slice(1) : facet.mMatch.sliced(1);
 
             mClient.resolveHandle(handle,
-                [this, presence=getPresence(), i, text, facets, shortenLinks, cb](const QString& did){
+                [this, presence=getPresence(), i, text, facets, shortenLinks, cb](auto output){
                     if (!presence)
                         return;
 
                     auto newFacets = facets;
-                    newFacets[i].mRef = did;
+                    newFacets[i].mRef = output->mDid;
                     resolveFacets(text, newFacets, i + 1, shortenLinks, cb);
                 },
                 [this, presence=getPresence(), i, text, facets, shortenLinks, cb](const QString& error, const QString& msg){

@@ -59,6 +59,7 @@ public:
              const QString& accessJwt = {}, bool isServiceAuthToken = false, const QString& pds = {});
 
 signals:
+    // clazy:excludeall=fully-qualified-moc-types
     // Internal use
     void postDataToNetwork(const QString& service, const NetworkThread::Params& params, const NetworkThread::DataType& data, const QString& mimeType, const NetworkThread::Params& rawHeaders,
                            const NetworkThread::SuccessJsonCb& successCb, const NetworkThread::ErrorCb& errorCb,
@@ -102,8 +103,11 @@ signals:
 
 private:
     void init(const QString& host, int networkTransferTimeoutMs);
+
     template<typename CallbackType, typename ArgType>
     void doCallback(ArgType arg, CallbackType cb);
+
+    void doDecodedCallback(std::any arg, NetworkThread::CallbackType cb);
 
     QString mPDS;
     QString mDid; // PDS is set for this DID

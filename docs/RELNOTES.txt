@@ -1,6 +1,7 @@
 next
 ====
 * profileAssociatedGerm
+* Refactor thread communication
 
 6.19
 ====

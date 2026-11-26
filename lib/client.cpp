@@ -721,7 +721,7 @@ void Client::resolveHandle(const QString& handle,
             qDebug() << "resolveHandle:" << output->mDid;
 
             if (successCb)
-                successCb(output->mDid);
+                successCb(output);
         },
         failure(errorCb),
         authToken());
@@ -762,7 +762,7 @@ void Client::getProfiles(const std::vector<QString>& users, const GetProfilesSuc
             qDebug() << "getProfiles:" << output->mProfiles.size();
 
             if (successCb)
-                successCb(std::move(output->mProfiles));
+                successCb(std::move(output));
         },
         failure(errorCb),
         authToken());
@@ -1222,7 +1222,7 @@ void Client::getPosts(const std::vector<QString>& uris,
             qDebug() << "getPosts:" << output->mPosts.size();
 
             if (successCb)
-                successCb(std::move(output->mPosts));
+                successCb(std::move(output));
         },
         failure(errorCb),
         authToken());
@@ -2017,14 +2017,14 @@ void Client::getStarterPack(const QString& starterPack, const GetStarterPackSucc
             qDebug() << "getStarterPack:" << output->mStarterPack->mUri;
 
             if (successCb)
-                successCb(std::move(output->mStarterPack));
+                successCb(std::move(output));
         },
         failure(errorCb),
         authToken());
 }
 
 void Client::searchStarterPacksV2(const QString& q, std::optional<int> limit, const std::optional<QString>& cursor,
-                                  const SearchStaterPacks2V2SuccessCb& successCb, const ErrorCb& errorCb)
+                                  const SearchStaterPacksV2SuccessCb& successCb, const ErrorCb& errorCb)
 {
     Xrpc::NetworkThread::Params params{{"q", q}};
     addOptionalIntParam(params, "limit", limit, 1, 100);

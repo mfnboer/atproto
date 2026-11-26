@@ -285,8 +285,8 @@ void PostMaster::checkPostExists(const QString& postUri,
 {
     qDebug() << "Check post exists:" << postUri;
     mClient.getPosts({ postUri },
-        [successCb, errorCb](AppBskyFeed::PostView::List posts) {
-            if (posts.empty())
+        [successCb, errorCb](AppBskyFeed::GetPostsOutput::SharedPtr output) {
+            if (output->mPosts.empty())
             {
                 if (errorCb)
                     errorCb(ATProtoErrorMsg::RECORD_NOT_FOUND, "Post not found");
@@ -382,14 +382,14 @@ void PostMaster::getRepostsContinue(const AppBskyActor::ProfileViewBasic::Shared
     }
 
     mClient.getPosts(uris,
-        [recordMap, repostMap, author, cursor, successCb](AppBskyFeed::PostView::List posts){
+        [recordMap, repostMap, author, cursor, successCb](AppBskyFeed::GetPostsOutput::SharedPtr output){
             if (!successCb)
                 return;
 
             auto feed = std::make_shared<ATProto::AppBskyFeed::OutputFeed>();
             feed->mCursor = cursor;
 
-            for (const auto& post : posts)
+            for (const auto& post : output->mPosts)
             {
                 auto feedViewPost = std::make_shared<ATProto::AppBskyFeed::FeedViewPost>();
                 feedViewPost->mPost = post;

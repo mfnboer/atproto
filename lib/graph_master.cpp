@@ -814,14 +814,14 @@ void GraphMaster::getVerificationsContinue(const QString& issuerDid, bool addVer
     }
 
     mClient.getProfiles(dids,
-        [recordMap, verificationMap, issuerDid, addVerificationsAsValid, cursor, successCb](AppBskyActor::ProfileViewDetailed::List profiles){
+        [recordMap, verificationMap, issuerDid, addVerificationsAsValid, cursor, successCb](AppBskyActor::GetProfilesOutput::SharedPtr output){
             if (!successCb)
                 return;
 
             auto feed = std::make_shared<VerificationsOuput>();
             feed->mCursor = cursor;
 
-            for (auto& profile : profiles)
+            for (auto& profile : output->mProfiles)
             {
                 const auto verificationIt = verificationMap.find(profile->mDid);
 
