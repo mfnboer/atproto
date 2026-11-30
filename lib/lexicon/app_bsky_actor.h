@@ -205,6 +205,7 @@ enum class ShowButtonToEnum
 {
     USERS_I_FOLLOW,
     EVERYONE,
+    NONE,
     UNKNOWN
 };
 using ShowButtonTo = StringEnum<ShowButtonToEnum, ShowButtonToEnum::UNKNOWN>;

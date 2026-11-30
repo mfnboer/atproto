@@ -17,7 +17,8 @@ std::unordered_map<QString, AppBskyActor::VerifiedStatusEnum> AppBskyActor::Veri
 template<>
 std::unordered_map<QString, AppBskyActor::ShowButtonToEnum> AppBskyActor::ShowButtonTo::sStringToEnumMap {
     { "usersIFollow", AppBskyActor::ShowButtonToEnum::USERS_I_FOLLOW },
-    { "everyone", AppBskyActor::ShowButtonToEnum::EVERYONE }
+    { "everyone", AppBskyActor::ShowButtonToEnum::EVERYONE },
+    { "none", AppBskyActor::ShowButtonToEnum::NONE }
 };
 
 }
