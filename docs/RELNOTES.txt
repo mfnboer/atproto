@@ -1,4 +1,4 @@
-next
+6.20
 ====
 * profileAssociatedGerm
 * Refactor thread communication
