@@ -520,6 +520,7 @@ struct RecordViewRecord
     ComATProtoLabel::Label::List mLabels;
     std::vector<EmbedViewUnion> mEmbeds;
     QDateTime mIndexedAt;
+    std::optional<QDateTime> mEditedAt;
 
     QJsonObject toJson() const;
 

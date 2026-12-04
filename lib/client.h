@@ -471,6 +471,15 @@ public:
                        const GetPostThreadSuccessCb& successCb, const ErrorCb& errorCb);
 
     /**
+     * @brief getPostVersions
+     * @param uri
+     * @param successCb
+     * @param errorCb
+     */
+    void getPostVersions(const QString& uri, const GetPostVersionsSuccessCb& successCb,
+                         const ErrorCb& errorCb);
+
+    /**
      * @brief getPosts
      * @param uris max 25 at-uri's
      * @param successCb

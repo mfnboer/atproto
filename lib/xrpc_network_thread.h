@@ -76,6 +76,7 @@ public:
         ATProto::ClientCallbacks::GetFeedGeneratorsSuccessCb,
         ATProto::ClientCallbacks::GetActorFeedsSuccessCb,
         ATProto::ClientCallbacks::GetPostThreadSuccessCb,
+        ATProto::ClientCallbacks::GetPostVersionsSuccessCb,
         ATProto::ClientCallbacks::GetPostsSuccessCb,
         ATProto::ClientCallbacks::GetQuotesSuccessCb,
         ATProto::ClientCallbacks::SearchPostsSuccessCb,

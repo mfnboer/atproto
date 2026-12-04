@@ -370,6 +370,7 @@ QJsonObject PostView::toJson() const
     XJsonObject::insertOptionalJsonValue(json, "likeCount", mLikeCount, 0);
     XJsonObject::insertOptionalJsonValue(json, "quoteCount", mQuoteCount, 0);
     json.insert("indexedAt", mIndexedAt.toUTC().toString(Qt::ISODateWithMs));
+    XJsonObject::insertOptionalDateTime(json, "editedAt", mEditedAt);
     XJsonObject::insertOptionalJsonObject<ViewerState>(json, "viewer", mViewer);
     XJsonObject::insertOptionalArray<ComATProtoLabel::Label>(json, "labels", mLabels);
     XJsonObject::insertOptionalJsonObject<ThreadgateView>(json, "threadgate", mThreadgate);
@@ -401,6 +402,7 @@ PostView::SharedPtr PostView::fromJson(const QJsonObject& json)
     postView->mLikeCount = xjson.getOptionalInt("likeCount", 0);
     postView->mQuoteCount = xjson.getOptionalInt("quoteCount", 0);
     postView->mIndexedAt = xjson.getRequiredDateTime("indexedAt");
+    postView->mEditedAt = xjson.getOptionalDateTime("editedAt");
     postView->mViewer = xjson.getOptionalObject<ViewerState>("viewer");
     ComATProtoLabel::getLabels(postView->mLabels, json);
     postView->mThreadgate = xjson.getOptionalObject<ThreadgateView>("threadgate");
@@ -606,6 +608,15 @@ PostThread::SharedPtr PostThread::fromJson(const QJsonObject& json)
         UnknownVariant>("thread");
     postThread->mThreadgate = xjson.getOptionalObject<ThreadgateView>("threadgate");
     return postThread;
+}
+
+GetPostVersionsOutput::SharedPtr GetPostVersionsOutput::fromJson(const QJsonObject& json)
+{
+    auto output = std::make_shared<GetPostVersionsOutput>();
+    const XJsonObject xjson(json);
+    output->mUri = xjson.getRequiredString("uri");
+    output->mVersions = xjson.getRequiredVector<PostView>("versions");
+    return output;
 }
 
 QJsonObject Like::toJson() const

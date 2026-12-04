@@ -54,6 +54,7 @@ using GetFeedGeneratorsSuccessCb = std::function<void(AppBskyFeed::GetFeedGenera
 using GetLikesSuccessCb = std::function<void(AppBskyFeed::GetLikesOutput::SharedPtr)>;
 using GetPostsSuccessCb = std::function<void(AppBskyFeed::GetPostsOutput::SharedPtr)>;
 using GetPostThreadSuccessCb = std::function<void(AppBskyFeed::PostThread::SharedPtr)>;
+using GetPostVersionsSuccessCb = std::function<void(AppBskyFeed::GetPostVersionsOutput::SharedPtr)>;
 using GetQuotesSuccessCb = std::function<void(AppBskyFeed::GetQuotesOutput::SharedPtr)>;
 using GetRepostedBySuccessCb = std::function<void(AppBskyFeed::GetRepostedByOutput::SharedPtr)>;
 using GetTimelineSuccessCb = std::function<void(AppBskyFeed::OutputFeed::SharedPtr)>;

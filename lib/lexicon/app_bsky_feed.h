@@ -100,6 +100,7 @@ struct PostView
     int mLikeCount = 0;
     int mQuoteCount = 0;
     QDateTime mIndexedAt;
+    std::optional<QDateTime> mEditedAt;
     ViewerState::SharedPtr mViewer;
     ComATProtoLabel::Label::List mLabels;
     ThreadgateView::SharedPtr mThreadgate; // optional
@@ -253,6 +254,15 @@ struct PostThread
     static SharedPtr fromJson(const QJsonObject& json);
 };
 
+struct GetPostVersionsOutput
+{
+    QString mUri;
+    PostView::List mVersions;
+
+    using SharedPtr = std::shared_ptr<GetPostVersionsOutput>;
+    static SharedPtr fromJson(const QJsonObject& json);
+};
+
 // app.bsky.feed.like
 struct Like
 {
@@ -344,6 +354,7 @@ struct AuthorFeedFilter : public QObject
 
 public:
     SHARED_CONST(QString, POSTS_WITH_REPLIES, QStringLiteral("posts_with_replies"));
+    SHARED_CONST(QString, POSTS_AND_REPLIES_ONLY, QStringLiteral("posts_and_replies_only"));
     SHARED_CONST(QString, POSTS_NO_REPLIES, QStringLiteral("posts_no_replies"));
     SHARED_CONST(QString, POSTS_WITH_MEDIA, QStringLiteral("posts_with_media"));
     SHARED_CONST(QString, POSTS_AND_AUTHOR_THREADS, QStringLiteral("posts_and_author_threads"));

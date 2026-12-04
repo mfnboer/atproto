@@ -1203,6 +1203,26 @@ void Client::getPostThread(const QString& uri, std::optional<int> depth, std::op
         authToken());
 }
 
+void Client::getPostVersions(const QString& uri, const GetPostVersionsSuccessCb& successCb,
+                             const ErrorCb& errorCb)
+{
+    Xrpc::NetworkThread::Params params{{"uri", uri}};
+
+    Xrpc::NetworkThread::Params httpHeaders;
+    addAcceptLabelersHeader(httpHeaders);
+    addAtprotoProxyHeader(httpHeaders, mServiceAppView);
+
+    mXrpc->get("app.bsky.feed.getPostVersions", params, httpHeaders,
+        [successCb](AppBskyFeed::GetPostVersionsOutput::SharedPtr output){
+            qDebug() << "getPostVersions OK:" << output->mUri;
+
+            if (successCb)
+                successCb(std::move(output));
+        },
+        failure(errorCb),
+        authToken());
+}
+
 void Client::getPosts(const std::vector<QString>& uris,
                       const GetPostsSuccessCb& successCb, const ErrorCb& errorCb)
 {

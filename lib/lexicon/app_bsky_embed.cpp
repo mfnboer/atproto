@@ -596,6 +596,7 @@ QJsonObject RecordViewRecord::toJson() const
     XJsonObject::insertOptionalArray<ComATProtoLabel::Label>(json, "labels", mLabels);
     XJsonObject::insertOptionalVariantArray(json, "embeds", mEmbeds);
     json.insert("indexedAt", mIndexedAt.toUTC().toString(Qt::ISODateWithMs));
+    XJsonObject::insertOptionalDateTime(json, "editedAt", mEditedAt);
     return json;
 }
 
@@ -626,6 +627,7 @@ RecordViewRecord::SharedPtr RecordViewRecord::fromJson(const QJsonObject& json)
         UnknownVariant>("embeds");
 
     viewRecord->mIndexedAt = xjson.getRequiredDateTime("indexedAt");
+    viewRecord->mEditedAt = xjson.getOptionalDateTime("editedAt");
     return viewRecord;
 }
 
