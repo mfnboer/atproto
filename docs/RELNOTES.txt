@@ -1,6 +1,7 @@
 next
 ====
 * app.bsky.feed.getPostVersions
+* Add tile to external
 
 6.20
 ====

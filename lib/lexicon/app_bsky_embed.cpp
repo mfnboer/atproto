@@ -294,10 +294,8 @@ QJsonObject ExternalExternal::toJson() const
     json.insert("uri", mUri);
     json.insert("title", mTitle);
     json.insert("description", mDescription);
-
-    if (mThumb)
-        json.insert("thumb", mThumb->toJson());
-
+    XJsonObject::insertOptionalJsonObject<Blob>(json, "thumb", mThumb);
+    XJsonObject::insertOptionalJsonObject<ComATProtoRepo::StrongRef>(json, "tile", mTile);
     XJsonObject::insertOptionalArray<ComATProtoRepo::StrongRef>(json, "associatedRefs", mAssociatedRefs);
     return json;
 }
@@ -310,6 +308,7 @@ ExternalExternal::SharedPtr ExternalExternal::fromJson(const QJsonObject& json)
     external->mTitle = xjson.getRequiredString("title");
     external->mDescription = xjson.getRequiredString("description");
     external->mThumb = xjson.getOptionalObject<Blob>("thumb");
+    external->mTile = xjson.getOptionalObject<ComATProtoRepo::StrongRef>("tile");
     external->mAssociatedRefs = xjson.getOptionalVector<ComATProtoRepo::StrongRef>("associatedRefs");
     return external;
 }

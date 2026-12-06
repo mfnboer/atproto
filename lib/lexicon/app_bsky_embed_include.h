@@ -18,6 +18,7 @@ struct ExternalExternal
     QString mDescription;
     Blob::SharedPtr mThumb; // optional: max 1,000,000 bytes mime: image/*
     static constexpr int MAX_BYTES_THUMB = 1'000'000;
+    ComATProtoRepo::StrongRef::SharedPtr mTile; // optional (mu webtile)
 
     // The URIs of the Atmosphere records representing this external content, if it exists.
     // Example: a site.standard.document record.
