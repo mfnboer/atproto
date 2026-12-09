@@ -141,6 +141,9 @@ ATUri::ATUri(const QString& authority, const QString& collection, const QString&
 
 QString ATUri::toString() const
 {
+    if (!isValid())
+        return {};
+
     return QString("at://%1/%2/%3").arg(mAuthority, mCollection, mRkey);
 }
 
