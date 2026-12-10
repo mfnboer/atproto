@@ -160,7 +160,7 @@ QString ATUri::toHttpsUri() const
     if (mCollection == COLLECTION_ACTOR_PROFILE)
         return QString("https://bsky.app/profile/%1").arg(mAuthority);
 
-    qWarning() << "Unknown collection:" << mCollection;
+    qDebug() << "Unknown collection:" << mCollection;
     return {};
 }
 
