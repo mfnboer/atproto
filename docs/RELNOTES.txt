@@ -2,6 +2,7 @@ next
 ====
 * app.bsky.feed.getPostVersions
 * Add tile to external
+* listRecords in RepoMaster
 
 6.20
 ====

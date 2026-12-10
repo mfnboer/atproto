@@ -39,6 +39,11 @@ public:
                     const std::function<void(typename Record<Entity>::List)>& successCb);
 
     template <typename Entity>
+    void listRecords(const QString& repo, std::optional<int> limit, const std::optional<QString>& cursor,
+                     const std::function<void(typename Record<Entity>::List, std::optional<QString> cursor)>& successCb,
+                     const ErrorCb& errorCb);
+
+    template <typename Entity>
     void createRecord(const QString& repo, const Entity& entity,
                       const CreateSuccessCb& successCb, const ErrorCb& errorCb);
 
@@ -154,6 +159,40 @@ inline void RepoMaster::getRecords(const std::vector<QString>& uris,
                     successCb(*records);
             });
     }
+}
+
+template <typename Entity>
+inline void RepoMaster::listRecords(const QString& repo, std::optional<int> limit, const std::optional<QString>& cursor,
+                                    const std::function<void(typename Record<Entity>::List, std::optional<QString> cursor)>& successCb,
+                                    const ErrorCb& errorCb)
+{
+    qDebug() << "List records:" << repo << "collection:" << Entity::TYPE;
+    mClient.listRecords(repo, Entity::TYPE, limit, cursor,
+        [successCb, errorCb](ComATProtoRepo::ListRecordsOutput::SharedPtr output){
+            qDebug() << "Got records:" << output->mRecords.size();
+            typename Record<Entity>::List records;
+            records.reserve(output->mRecords.size());
+
+            try {
+                for (const auto& record : output->mRecords)
+                {
+                    auto entityRecord = std::make_shared<Record<Entity>>();
+                    entityRecord->mUri = record->mUri;
+                    entityRecord->mCid = record->mCid;
+                    entityRecord->mEntity = Entity::fromJson(record->mValue);
+                    records.push_back(entityRecord);
+                }
+
+                if (successCb)
+                    successCb(std::move(records), std::move(output->mCursor));
+            } catch (InvalidJsonException& e) {
+                qWarning() << e.msg();
+
+                if (errorCb)
+                    errorCb("InvalidJsonException", e.msg());
+            }
+        },
+        errorCb);
 }
 
 template <typename Entity>
